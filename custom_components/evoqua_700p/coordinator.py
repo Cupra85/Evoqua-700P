@@ -32,7 +32,8 @@ class EvoquaCoordinator(DataUpdateCoordinator[Snapshot]):
     async def _async_update_data(self) -> Snapshot:
         try:
             return await self.client.async_snapshot(
-                self.settings["channels"], self.settings["include_status"]
+                self.settings["channels"], self.settings["include_status"],
+                language=self.hass.config.language,
             )
         except EvoquaError as err:
             raise UpdateFailed(str(err)) from err

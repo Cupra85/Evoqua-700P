@@ -1,0 +1,583 @@
+{
+  "title": "Evoqua 700P",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Evoqua 700P",
+        "description": "Saisissez l’adresse IP du 700P. Activez Modbus TCP sur le port 502 de l’appareil. Les autres paramètres sont configurés automatiquement.",
+        "data": {
+          "host": "Adresse IP"
+        }
+      },
+      "reconfigure": {
+        "title": "Evoqua 700P",
+        "description": "Saisissez l’adresse IP du 700P. Activez Modbus TCP sur le port 502 de l’appareil. Les autres paramètres sont configurés automatiquement.",
+        "data": {
+          "host": "Adresse IP"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Aucune réponse valide. Vérifiez l’adresse IP et activez le port Modbus 502 sur l’appareil.",
+      "invalid_device": "Impossible de lire le nom du système ou la version du logiciel. Le profil du 700P nécessite la version 1.31 ou ultérieure.",
+      "invalid_host": "Saisissez une adresse IPv4 ou IPv6 sans préfixe http:// ni numéro de port."
+    },
+    "abort": {
+      "already_configured": "Cette adresse IP est déjà configurée.",
+      "reconfigure_successful": "Adresse IP mise à jour."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "chlorine": {
+        "name": "Chlore libre"
+      },
+      "chlorine_range_min": {
+        "name": "Chlore libre – début de plage"
+      },
+      "chlorine_range_max": {
+        "name": "Chlore libre – fin de plage"
+      },
+      "chlorine_current_setpoint": {
+        "name": "Chlore libre – consigne actuelle"
+      },
+      "chlorine_dosing": {
+        "name": "Chlore libre – sortie de dosage"
+      },
+      "ph": {
+        "name": "pH"
+      },
+      "ph_range_min": {
+        "name": "pH – début de plage"
+      },
+      "ph_range_max": {
+        "name": "pH – fin de plage"
+      },
+      "ph_current_setpoint": {
+        "name": "pH – consigne actuelle"
+      },
+      "ph_dosing": {
+        "name": "pH – sortie de dosage"
+      },
+      "orp": {
+        "name": "Potentiel redox"
+      },
+      "orp_range_min": {
+        "name": "Potentiel redox – début de plage"
+      },
+      "orp_range_max": {
+        "name": "Potentiel redox – fin de plage"
+      },
+      "orp_current_setpoint": {
+        "name": "Potentiel redox – consigne actuelle"
+      },
+      "orp_dosing": {
+        "name": "Potentiel redox – sortie de dosage"
+      },
+      "total_chlorine": {
+        "name": "Chlore total"
+      },
+      "total_chlorine_range_min": {
+        "name": "Chlore total – début de plage"
+      },
+      "total_chlorine_range_max": {
+        "name": "Chlore total – fin de plage"
+      },
+      "total_chlorine_current_setpoint": {
+        "name": "Chlore total – consigne actuelle"
+      },
+      "total_chlorine_dosing": {
+        "name": "Chlore total – sortie de dosage"
+      },
+      "conductivity": {
+        "name": "Conductivité"
+      },
+      "conductivity_range_min": {
+        "name": "Conductivité – début de plage"
+      },
+      "conductivity_range_max": {
+        "name": "Conductivité – fin de plage"
+      },
+      "conductivity_current_setpoint": {
+        "name": "Conductivité – consigne actuelle"
+      },
+      "conductivity_dosing": {
+        "name": "Conductivité – sortie de dosage"
+      },
+      "temperature": {
+        "name": "Température"
+      },
+      "temperature_range_min": {
+        "name": "Température – début de plage"
+      },
+      "temperature_range_max": {
+        "name": "Température – fin de plage"
+      },
+      "circulation": {
+        "name": "Circulation"
+      },
+      "circulation_range_min": {
+        "name": "Circulation – début de plage"
+      },
+      "circulation_range_max": {
+        "name": "Circulation – fin de plage"
+      },
+      "analog_input_2": {
+        "name": "Entrée analogique 2"
+      },
+      "analog_input_2_range_min": {
+        "name": "Entrée analogique 2 – début de plage"
+      },
+      "analog_input_2_range_max": {
+        "name": "Entrée analogique 2 – fin de plage"
+      },
+      "flocculation_dosing": {
+        "name": "Dosage du floculant"
+      },
+      "chlorine_setpoint": {
+        "name": "Chlore libre – consigne (W)"
+      },
+      "chlorine_xp": {
+        "name": "Chlore libre – bande proportionnelle (Xp)"
+      },
+      "chlorine_tn": {
+        "name": "Chlore libre – temps intégral (Tn)"
+      },
+      "ph_setpoint": {
+        "name": "pH – consigne (W)"
+      },
+      "ph_xp": {
+        "name": "pH – bande proportionnelle (Xp)"
+      },
+      "ph_tn": {
+        "name": "pH – temps intégral (Tn)"
+      },
+      "total_chlorine_setpoint": {
+        "name": "Chlore total – consigne (W)"
+      },
+      "total_chlorine_xp": {
+        "name": "Chlore total – bande proportionnelle (Xp)"
+      },
+      "total_chlorine_tn": {
+        "name": "Chlore total – temps intégral (Tn)"
+      },
+      "conductivity_setpoint": {
+        "name": "Conductivité – consigne (W)"
+      },
+      "conductivity_xp": {
+        "name": "Conductivité – bande proportionnelle (Xp)"
+      },
+      "conductivity_tn": {
+        "name": "Conductivité – temps intégral (Tn)"
+      },
+      "chlorine_min1": {
+        "name": "Chlore libre – seuil bas 1"
+      },
+      "chlorine_max1": {
+        "name": "Chlore libre – seuil haut 1"
+      },
+      "chlorine_hyst1": {
+        "name": "Chlore libre – hystérésis 1"
+      },
+      "chlorine_min2": {
+        "name": "Chlore libre – seuil bas 2"
+      },
+      "chlorine_max2": {
+        "name": "Chlore libre – seuil haut 2"
+      },
+      "chlorine_hyst2": {
+        "name": "Chlore libre – hystérésis 2"
+      },
+      "ph_min1": {
+        "name": "pH – seuil bas 1"
+      },
+      "ph_max1": {
+        "name": "pH – seuil haut 1"
+      },
+      "ph_hyst1": {
+        "name": "pH – hystérésis 1"
+      },
+      "ph_min2": {
+        "name": "pH – seuil bas 2"
+      },
+      "ph_max2": {
+        "name": "pH – seuil haut 2"
+      },
+      "ph_hyst2": {
+        "name": "pH – hystérésis 2"
+      },
+      "orp_min1": {
+        "name": "Potentiel redox – seuil bas 1"
+      },
+      "orp_max1": {
+        "name": "Potentiel redox – seuil haut 1"
+      },
+      "orp_hyst1": {
+        "name": "Potentiel redox – hystérésis 1"
+      },
+      "orp_min2": {
+        "name": "Potentiel redox – seuil bas 2"
+      },
+      "orp_max2": {
+        "name": "Potentiel redox – seuil haut 2"
+      },
+      "orp_hyst2": {
+        "name": "Potentiel redox – hystérésis 2"
+      },
+      "total_chlorine_min1": {
+        "name": "Chlore total – seuil bas 1"
+      },
+      "total_chlorine_max1": {
+        "name": "Chlore total – seuil haut 1"
+      },
+      "total_chlorine_hyst1": {
+        "name": "Chlore total – hystérésis 1"
+      },
+      "total_chlorine_min2": {
+        "name": "Chlore total – seuil bas 2"
+      },
+      "total_chlorine_max2": {
+        "name": "Chlore total – seuil haut 2"
+      },
+      "total_chlorine_hyst2": {
+        "name": "Chlore total – hystérésis 2"
+      },
+      "conductivity_min1": {
+        "name": "Conductivité – seuil bas 1"
+      },
+      "conductivity_max1": {
+        "name": "Conductivité – seuil haut 1"
+      },
+      "conductivity_hyst1": {
+        "name": "Conductivité – hystérésis 1"
+      },
+      "conductivity_min2": {
+        "name": "Conductivité – seuil bas 2"
+      },
+      "conductivity_max2": {
+        "name": "Conductivité – seuil haut 2"
+      },
+      "conductivity_hyst2": {
+        "name": "Conductivité – hystérésis 2"
+      },
+      "temperature_min1": {
+        "name": "Température – seuil bas 1"
+      },
+      "temperature_max1": {
+        "name": "Température – seuil haut 1"
+      },
+      "temperature_hyst1": {
+        "name": "Température – hystérésis 1"
+      },
+      "system_name": {
+        "name": "Nom du système"
+      },
+      "software_version": {
+        "name": "Version du logiciel"
+      },
+      "device_date": {
+        "name": "Date de l’appareil"
+      },
+      "device_time": {
+        "name": "Heure de l’appareil"
+      },
+      "operating_mode": {
+        "name": "Chlore libre – mode de fonctionnement"
+      },
+      "ph_operating_mode": {
+        "name": "pH – mode de fonctionnement"
+      },
+      "total_chlorine_operating_mode": {
+        "name": "Chlore total – mode de fonctionnement"
+      },
+      "conductivity_operating_mode": {
+        "name": "Conductivité – mode de fonctionnement"
+      },
+      "error_text": {
+        "name": "Chlore libre – défauts"
+      },
+      "ph_error_text": {
+        "name": "pH – défauts"
+      },
+      "orp_error_text": {
+        "name": "Potentiel redox – défauts"
+      },
+      "total_chlorine_error_text": {
+        "name": "Chlore total – défauts"
+      },
+      "conductivity_error_text": {
+        "name": "Conductivité – défauts"
+      },
+      "chlorine_error_code": {
+        "name": "Chlore libre – code de défaut"
+      },
+      "ph_error_code": {
+        "name": "pH – code de défaut"
+      },
+      "orp_error_code": {
+        "name": "Potentiel redox – code de défaut"
+      },
+      "total_chlorine_error_code": {
+        "name": "Chlore total – code de défaut"
+      },
+      "conductivity_error_code": {
+        "name": "Conductivité – code de défaut"
+      },
+      "chlorine_unit": {
+        "name": "Chlore libre – unité"
+      },
+      "ph_unit": {
+        "name": "pH – unité"
+      },
+      "orp_unit": {
+        "name": "Potentiel redox – unité"
+      },
+      "total_chlorine_unit": {
+        "name": "Chlore total – unité"
+      },
+      "conductivity_unit": {
+        "name": "Conductivité – unité"
+      },
+      "temperature_unit": {
+        "name": "Température – unité"
+      },
+      "circulation_unit": {
+        "name": "Circulation – unité"
+      },
+      "analog_input_2_unit": {
+        "name": "Entrée analogique 2 – unité"
+      },
+      "alarm_word": {
+        "name": "Mot des alarmes"
+      },
+      "input_word": {
+        "name": "Mot des entrées"
+      },
+      "relay_word": {
+        "name": "Mot des relais"
+      },
+      "aux_relay_word": {
+        "name": "Mot des relais auxiliaires"
+      },
+      "chlorine_mode_code": {
+        "name": "Chlore libre – code du mode"
+      },
+      "ph_mode_code": {
+        "name": "pH – code du mode"
+      },
+      "total_chlorine_mode_code": {
+        "name": "Chlore total – code du mode"
+      },
+      "conductivity_mode_code": {
+        "name": "Conductivité – code du mode"
+      },
+      "function_word": {
+        "name": "Mot de fonction"
+      }
+    },
+    "binary_sensor": {
+      "di1": {
+        "name": "Entrée numérique 1"
+      },
+      "di2": {
+        "name": "Entrée numérique 2"
+      },
+      "di3": {
+        "name": "Entrée numérique 3"
+      },
+      "alarm1": {
+        "name": "Alarme 1"
+      },
+      "alarm2": {
+        "name": "Alarme 2"
+      },
+      "alarm3": {
+        "name": "Alarme 3"
+      },
+      "alarm4": {
+        "name": "Alarme 4"
+      },
+      "alarm5": {
+        "name": "Alarme 5"
+      },
+      "alarm6": {
+        "name": "Alarme 6"
+      },
+      "alarm7": {
+        "name": "Alarme 7"
+      },
+      "alarm8": {
+        "name": "Alarme 8"
+      },
+      "relay1": {
+        "name": "Relais K1"
+      },
+      "relay2": {
+        "name": "Relais K2"
+      },
+      "relay3": {
+        "name": "Relais K3"
+      },
+      "relay4": {
+        "name": "Relais K4"
+      },
+      "relay5": {
+        "name": "Relais K5"
+      },
+      "relay6": {
+        "name": "Relais K6"
+      },
+      "relay7": {
+        "name": "Relais K7"
+      },
+      "relay8": {
+        "name": "Relais K8"
+      },
+      "relay21": {
+        "name": "Relais K21"
+      },
+      "relay22": {
+        "name": "Relais K22"
+      },
+      "relay23": {
+        "name": "Relais K23"
+      },
+      "relay24": {
+        "name": "Relais K24"
+      },
+      "sample_water": {
+        "name": "Eau de mesure"
+      },
+      "sample_water_stop": {
+        "name": "Arrêt sur manque d’eau de mesure"
+      },
+      "shock_chlorination": {
+        "name": "Chloration choc"
+      },
+      "chlorine_problem": {
+        "name": "Chlore libre – défaut"
+      },
+      "ph_problem": {
+        "name": "pH – défaut"
+      },
+      "orp_problem": {
+        "name": "Potentiel redox – défaut"
+      },
+      "total_chlorine_problem": {
+        "name": "Chlore total – défaut"
+      },
+      "conductivity_problem": {
+        "name": "Conductivité – défaut"
+      }
+    },
+    "number": {
+      "chlorine_setpoint": {
+        "name": "Chlore libre – consigne (W)"
+      },
+      "chlorine_xp": {
+        "name": "Chlore libre – bande proportionnelle (Xp)"
+      },
+      "chlorine_tn": {
+        "name": "Chlore libre – temps intégral (Tn)"
+      },
+      "ph_setpoint": {
+        "name": "pH – consigne (W)"
+      },
+      "ph_xp": {
+        "name": "pH – bande proportionnelle (Xp)"
+      },
+      "ph_tn": {
+        "name": "pH – temps intégral (Tn)"
+      },
+      "total_chlorine_setpoint": {
+        "name": "Chlore total – consigne (W)"
+      },
+      "total_chlorine_xp": {
+        "name": "Chlore total – bande proportionnelle (Xp)"
+      },
+      "total_chlorine_tn": {
+        "name": "Chlore total – temps intégral (Tn)"
+      },
+      "conductivity_setpoint": {
+        "name": "Conductivité – consigne (W)"
+      },
+      "conductivity_xp": {
+        "name": "Conductivité – bande proportionnelle (Xp)"
+      },
+      "conductivity_tn": {
+        "name": "Conductivité – temps intégral (Tn)"
+      },
+      "chlorine_min1": {
+        "name": "Chlore libre – seuil bas 1"
+      },
+      "chlorine_max1": {
+        "name": "Chlore libre – seuil haut 1"
+      },
+      "chlorine_min2": {
+        "name": "Chlore libre – seuil bas 2"
+      },
+      "chlorine_max2": {
+        "name": "Chlore libre – seuil haut 2"
+      },
+      "ph_min1": {
+        "name": "pH – seuil bas 1"
+      },
+      "ph_max1": {
+        "name": "pH – seuil haut 1"
+      },
+      "ph_min2": {
+        "name": "pH – seuil bas 2"
+      },
+      "ph_max2": {
+        "name": "pH – seuil haut 2"
+      },
+      "orp_min1": {
+        "name": "Potentiel redox – seuil bas 1"
+      },
+      "orp_max1": {
+        "name": "Potentiel redox – seuil haut 1"
+      },
+      "orp_min2": {
+        "name": "Potentiel redox – seuil bas 2"
+      },
+      "orp_max2": {
+        "name": "Potentiel redox – seuil haut 2"
+      },
+      "total_chlorine_min1": {
+        "name": "Chlore total – seuil bas 1"
+      },
+      "total_chlorine_max1": {
+        "name": "Chlore total – seuil haut 1"
+      },
+      "total_chlorine_min2": {
+        "name": "Chlore total – seuil bas 2"
+      },
+      "total_chlorine_max2": {
+        "name": "Chlore total – seuil haut 2"
+      },
+      "conductivity_min1": {
+        "name": "Conductivité – seuil bas 1"
+      },
+      "conductivity_max1": {
+        "name": "Conductivité – seuil haut 1"
+      },
+      "conductivity_min2": {
+        "name": "Conductivité – seuil bas 2"
+      },
+      "conductivity_max2": {
+        "name": "Conductivité – seuil haut 2"
+      },
+      "temperature_min1": {
+        "name": "Température – seuil bas 1"
+      },
+      "temperature_max1": {
+        "name": "Température – seuil haut 1"
+      }
+    },
+    "button": {
+      "shock_start_stop": {
+        "name": "Démarrer ou arrêter la chloration choc"
+      }
+    }
+  }
+}

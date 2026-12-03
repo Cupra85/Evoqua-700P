@@ -1,10 +1,18 @@
 # Evoqua 700P für Home Assistant
 
-![Evoqua](custom_components/evoqua_700p/brand/icon.png)
+<img src="custom_components/evoqua_700p/brand/icon.png" alt="Evoqua" width="128" height="128">
 
 Lokale Modbus-TCP-Integration für Evoqua / Wallace & Tiernan DEPOLOX Pool E 700 P.
 **Bei der Einrichtung nur die IP-Adresse eingeben.** Port 502, Unit-ID 1,
 Register und Datenformate werden automatisch gesetzt. Kein MQTT oder Node-RED nötig.
+
+## Anzeigesprache
+
+Die Integration verwendet die in Home Assistant eingestellte Systemsprache für
+Entitätsnamen, Betriebsarten und Fehlermeldungen. Deutsch, Englisch, Französisch und Japanisch sind
+übersetzt. Für weitere Systemsprachen werden englische Texte verwendet.
+Die Modbus-Tabelle des 700P enthält kein Register für die Displaysprache.
+Für sprachunabhängige Automationen stehen die numerischen Modus- und Fehlercodes zur Verfügung.
 
 ## Installation
 
@@ -23,7 +31,7 @@ Alternativ das Release-ZIP entpacken und `custom_components/evoqua_700p` nach
 `/config/custom_components/evoqua_700p` kopieren. Home Assistant neu starten.
 Home Assistant ab 2025.12; eingebautes Logo ab 2026.3. Zielanlage: Firmware V2.06.
 
-## Lesen und Schreiben ab 0.1.5
+## Lesen und Schreiben ab 0.1.6
 
 Die Integration deckt alle funktional bezeichneten R- und RW-Datenpunkte der
 Evoqua-Anleitung ab Version 2.00, Ausgabe 11-0620, Abschnitt 4.6 ab.
@@ -37,8 +45,8 @@ Die vollständige Zuordnung steht in [REGISTERS.md](REGISTERS.md).
 | Flockung | Aktuelle Dosierleistung |
 | Chemische Kanäle | Aktueller Sollwert und Dosierleistung, soweit dokumentiert |
 | Chlor / pH / Gesamtchlor / Leitfähigkeit | W, Xp, Tn lesen und schreiben: 12 Zahlenfelder |
-| Chlor / pH / Redox / Gesamtchlor / Leitfähigkeit | Min1, Max1, Hyst1, Min2, Max2, Hyst2 lesen und schreiben |
-| Temperatur | Min1, Max1, Hysterese lesen und schreiben; insgesamt 33 Grenzwertfelder |
+| Chlor / pH / Redox / Gesamtchlor / Leitfähigkeit | Min1, Max1, Min2 und Max2 lesen und schreiben. Hyst1 und Hyst2 auslesen. |
+| Temperatur | Min1 und Max1 lesen und schreiben. Hysterese auslesen. |
 | Stoßchlorung | Start/Stopp-Button (402000 Bit 9), separater Iststatus (400304 Bit 15) |
 | Eingänge / Alarme / Relais | DI1–3, Messwasser-Stopp, Alarm 1–8, K1–K8 und K21–K24 |
 | Betriebsart | Alle vier Regler, vollständige 16-Bit-Auswertung in Attributen |
@@ -46,7 +54,7 @@ Die vollständige Zuordnung steht in [REGISTERS.md](REGISTERS.md).
 | Information | Systemname, Softwareversion, Datum, Gerätezeit, rohe Statuswörter |
 
 Es gibt 80 numerische Lesesensoren, zusätzliche Text-/Diagnosesensoren und
-Binärsensoren sowie **45 Numbers und einen Button**. Bestehende Lesesensoren für
+Binärsensoren sowie **34 Zahlenfelder und einen Button**. Bestehende Lesesensoren für
 RW-Parameter bleiben erhalten. Die Bedienelemente befinden sich beim HA-Gerät
 unter **Konfiguration**. Zusätzliche Einheiten und rohe Codes sind standardmäßig
 deaktivierte Diagnosesensoren und können bei Bedarf aktiviert werden.
@@ -69,12 +77,10 @@ benötigten Messbereichs-/Grenzwertdaten frisch. Xp: 0–1000 %, Tn: 0–100 min
 Min/Max zusätzlich innerhalb ihres Grenzwertpaars. Zahlen werden erst nach
 exaktem Rücklesen als bestätigt behandelt; keine optimistische Zustandsänderung.
 
-**Hysteresen:** Eingabe in der Einheit des Geräts, beispielsweise mg/L oder mV.
-Die Anleitung nennt 1–25 Anzeigedigits, deren variable Schrittweite jedoch nicht
-über Modbus. Es erfolgt deshalb keine angenommene Digit-Umrechnung. Die Software
-prüft auf positive Werte bis zur Messbereichsspanne; die konkrete zulässige
-Digitspanne muss mit der Geräteanzeige abgeglichen werden. Abweichende
-Rücklesewerte führen zu einem Fehler. Details und Grenzen in [REGISTERS.md](REGISTERS.md).
+**Hysteresen** werden als Sensoren in der jeweiligen Geräteeinheit angezeigt.
+Die zulässigen 1–25 Anzeigeschritte hängen von der Auflösung des Messkanals ab.
+Ab v0.1.6 erfolgt die Einstellung am Gerät. Automationen aus v0.1.5, die eines
+der elf Hysterese-Zahlenfelder beschreiben, können diesen Schritt nicht mehr ausführen.
 
 **Stoßchlorung Start/Stopp:** Der Button sendet den dokumentierten 0x0200-Befehl
 und bewahrt die übrigen Bits des frisch gelesenen Funktionsworts. Er besitzt
@@ -114,16 +120,27 @@ Die neuen Werte und Bedienelemente werden automatisch ergänzt.
 
 ## Prüfungen und praktische Grenzen
 
-41 Protokolltests prüfen Adressen, Dekodierung, alle 45 FLOAT-Schreibregister,
+Die Protokolltests prüfen Adressen, Dekodierung, alle 34 freigegebenen FLOAT-Schreibregister,
 FC06, Grenzen, doppelte Werte, Rücklesefehler, verlorene Bestätigungen und
 Wiederverbindung. Zusätzliche Tests mit echtem Home Assistant prüfen Formular,
 Plattformen, Migration und die Bedienung der Numbers und des Buttons.
 Ergebnisse: [GitHub Actions](https://github.com/Cupra85/Evoqua-700P/actions),
 [TEST_REPORT.md](TEST_REPORT.md).
 
-Diese Version ist softwareseitig mit simulierten Registern geprüft. Ein
-Ende-zu-Ende-Test an der echten 700P steht aus. Es wurden keine Dosier- oder
-Regelparameter an einer echten Anlage geändert. Die Integration ersetzt weder
+### Hardwaretest am Evoqua 700P
+
+Der Betreiber hat die Integration v0.1.5 mit der Anlagenfirmware v2.06 getestet.
+
+| Schreibfunktion | Beobachtung des Betreibers |
+|---|---|
+| Sollwerte, Xp/Tn und Alarmgrenzen | Die geänderten Werte erschienen am Gerätedisplay. |
+| Hysterese | In Home Assistant 0,2 geschrieben, am 700P 0,2 angezeigt und in Home Assistant 0,2 zurückgelesen. |
+| Stoßchlorung | Der Betreiber bestätigt die Funktion des Start/Stopp-Befehls. |
+
+Messkanal, Einheit und Messbereich des Hysteresetests sind offen. Die Anzahl
+der Anzeigeschritte, die 0,2 im getesteten Messbereich entspricht, ist damit ebenfalls offen.
+
+Die Integration ersetzt weder
 die Geräteschutzfunktionen noch die Prüfung der Messwerte und Einstellungen.
 Kein offizielles Evoqua-Produkt.
 

@@ -48,6 +48,8 @@ class EvoquaMeasurement(EvoquaEntity, SensorEntity):
     @property
     def device_class(self) -> SensorDeviceClass | None:
         if self.key.startswith("temperature") and self.native_unit_of_measurement in ("°C", "°F"):
+            if self.key == "temperature_hyst1":
+                return getattr(SensorDeviceClass, "TEMPERATURE_DELTA", None)
             return SensorDeviceClass.TEMPERATURE
         return None
 

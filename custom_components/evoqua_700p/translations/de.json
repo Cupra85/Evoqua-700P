@@ -513,17 +513,11 @@
       "chlorine_max1": {
         "name": "Chlor Max1"
       },
-      "chlorine_hyst1": {
-        "name": "Chlor Hysterese1"
-      },
       "chlorine_min2": {
         "name": "Chlor Min2"
       },
       "chlorine_max2": {
         "name": "Chlor Max2"
-      },
-      "chlorine_hyst2": {
-        "name": "Chlor Hysterese2"
       },
       "ph_min1": {
         "name": "pH Min1"
@@ -531,17 +525,11 @@
       "ph_max1": {
         "name": "pH Max1"
       },
-      "ph_hyst1": {
-        "name": "pH Hysterese1"
-      },
       "ph_min2": {
         "name": "pH Min2"
       },
       "ph_max2": {
         "name": "pH Max2"
-      },
-      "ph_hyst2": {
-        "name": "pH Hysterese2"
       },
       "orp_min1": {
         "name": "Redox Min1"
@@ -549,17 +537,11 @@
       "orp_max1": {
         "name": "Redox Max1"
       },
-      "orp_hyst1": {
-        "name": "Redox Hysterese1"
-      },
       "orp_min2": {
         "name": "Redox Min2"
       },
       "orp_max2": {
         "name": "Redox Max2"
-      },
-      "orp_hyst2": {
-        "name": "Redox Hysterese2"
       },
       "total_chlorine_min1": {
         "name": "Gesamtchlor Min1"
@@ -567,17 +549,11 @@
       "total_chlorine_max1": {
         "name": "Gesamtchlor Max1"
       },
-      "total_chlorine_hyst1": {
-        "name": "Gesamtchlor Hysterese1"
-      },
       "total_chlorine_min2": {
         "name": "Gesamtchlor Min2"
       },
       "total_chlorine_max2": {
         "name": "Gesamtchlor Max2"
-      },
-      "total_chlorine_hyst2": {
-        "name": "Gesamtchlor Hysterese2"
       },
       "conductivity_min1": {
         "name": "Leitfähigkeit Min1"
@@ -585,26 +561,17 @@
       "conductivity_max1": {
         "name": "Leitfähigkeit Max1"
       },
-      "conductivity_hyst1": {
-        "name": "Leitfähigkeit Hysterese1"
-      },
       "conductivity_min2": {
         "name": "Leitfähigkeit Min2"
       },
       "conductivity_max2": {
         "name": "Leitfähigkeit Max2"
       },
-      "conductivity_hyst2": {
-        "name": "Leitfähigkeit Hysterese2"
-      },
       "temperature_min1": {
         "name": "Temperatur Min1"
       },
       "temperature_max1": {
         "name": "Temperatur Max1"
-      },
-      "temperature_hyst1": {
-        "name": "Temperatur Hysterese1"
       }
     },
     "button": {
