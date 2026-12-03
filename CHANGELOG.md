@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.6
+
+- Alle elf Hysteresewerte bleiben lesbar. Ihre Schreibfelder entfallen, bis die Skalierung über die Messbereiche belegt ist. 34 Zahlenfelder und der Start/Stopp-Button für Stoßchlorung bleiben verfügbar.
+- Hardwaretest mit Integration v0.1.5 und Firmware v2.06 im Prüfbericht und in der README dokumentiert.
+- Gradzeichen werden in den Einheiten aller Messkanäle korrigiert, auch bei Grenzwerten und Einheitensensoren.
+- Entitätsnamen, Betriebsarten und Fehlermeldungen folgen der HA-Systemsprache. Deutsch, Englisch, Französisch und Japanisch sind verfügbar.
+- Das README zeigt das Logo mit 128 × 128 Pixeln.
+
 ## 0.1.5
 
 - Vollständige funktionale R-/RW-Tabelle der v2-Anleitung ergänzt, einschließlich Gesamtchlor, Leitfähigkeit, Flockung, Analogeingängen und Alarm 5–8.

@@ -1,0 +1,583 @@
+{
+  "title": "Evoqua 700P",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Evoqua 700P",
+        "description": "700PのIPアドレスを入力してください。機器でModbus TCPのポート502を有効にしてください。その他の項目は自動設定されます。",
+        "data": {
+          "host": "IPアドレス"
+        }
+      },
+      "reconfigure": {
+        "title": "Evoqua 700P",
+        "description": "700PのIPアドレスを入力してください。機器でModbus TCPのポート502を有効にしてください。その他の項目は自動設定されます。",
+        "data": {
+          "host": "IPアドレス"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "有効な応答がありません。IPアドレスを確認し、機器でModbusのポート502を有効にしてください。",
+      "invalid_device": "システム名またはファームウェアを読み取れません。700Pのレジスタ構成とバージョン1.31以降が必要です。",
+      "invalid_host": "http:// やポート番号を含まないIPv4またはIPv6アドレスを入力してください。"
+    },
+    "abort": {
+      "already_configured": "このIPアドレスはすでに設定されています。",
+      "reconfigure_successful": "IPアドレスを更新しました。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "chlorine": {
+        "name": "遊離塩素"
+      },
+      "chlorine_range_min": {
+        "name": "遊離塩素 測定範囲下限"
+      },
+      "chlorine_range_max": {
+        "name": "遊離塩素 測定範囲上限"
+      },
+      "chlorine_current_setpoint": {
+        "name": "遊離塩素 現在の設定値"
+      },
+      "chlorine_dosing": {
+        "name": "遊離塩素 注入出力"
+      },
+      "ph": {
+        "name": "pH"
+      },
+      "ph_range_min": {
+        "name": "pH 測定範囲下限"
+      },
+      "ph_range_max": {
+        "name": "pH 測定範囲上限"
+      },
+      "ph_current_setpoint": {
+        "name": "pH 現在の設定値"
+      },
+      "ph_dosing": {
+        "name": "pH 注入出力"
+      },
+      "orp": {
+        "name": "酸化還元電位"
+      },
+      "orp_range_min": {
+        "name": "酸化還元電位 測定範囲下限"
+      },
+      "orp_range_max": {
+        "name": "酸化還元電位 測定範囲上限"
+      },
+      "orp_current_setpoint": {
+        "name": "酸化還元電位 現在の設定値"
+      },
+      "orp_dosing": {
+        "name": "酸化還元電位 注入出力"
+      },
+      "total_chlorine": {
+        "name": "全塩素"
+      },
+      "total_chlorine_range_min": {
+        "name": "全塩素 測定範囲下限"
+      },
+      "total_chlorine_range_max": {
+        "name": "全塩素 測定範囲上限"
+      },
+      "total_chlorine_current_setpoint": {
+        "name": "全塩素 現在の設定値"
+      },
+      "total_chlorine_dosing": {
+        "name": "全塩素 注入出力"
+      },
+      "conductivity": {
+        "name": "導電率"
+      },
+      "conductivity_range_min": {
+        "name": "導電率 測定範囲下限"
+      },
+      "conductivity_range_max": {
+        "name": "導電率 測定範囲上限"
+      },
+      "conductivity_current_setpoint": {
+        "name": "導電率 現在の設定値"
+      },
+      "conductivity_dosing": {
+        "name": "導電率 注入出力"
+      },
+      "temperature": {
+        "name": "温度"
+      },
+      "temperature_range_min": {
+        "name": "温度 測定範囲下限"
+      },
+      "temperature_range_max": {
+        "name": "温度 測定範囲上限"
+      },
+      "circulation": {
+        "name": "循環"
+      },
+      "circulation_range_min": {
+        "name": "循環 測定範囲下限"
+      },
+      "circulation_range_max": {
+        "name": "循環 測定範囲上限"
+      },
+      "analog_input_2": {
+        "name": "アナログ入力2"
+      },
+      "analog_input_2_range_min": {
+        "name": "アナログ入力2 測定範囲下限"
+      },
+      "analog_input_2_range_max": {
+        "name": "アナログ入力2 測定範囲上限"
+      },
+      "flocculation_dosing": {
+        "name": "凝集剤注入出力"
+      },
+      "chlorine_setpoint": {
+        "name": "遊離塩素 設定値 (W)"
+      },
+      "chlorine_xp": {
+        "name": "遊離塩素 比例帯 (Xp)"
+      },
+      "chlorine_tn": {
+        "name": "遊離塩素 積分時間 (Tn)"
+      },
+      "ph_setpoint": {
+        "name": "pH 設定値 (W)"
+      },
+      "ph_xp": {
+        "name": "pH 比例帯 (Xp)"
+      },
+      "ph_tn": {
+        "name": "pH 積分時間 (Tn)"
+      },
+      "total_chlorine_setpoint": {
+        "name": "全塩素 設定値 (W)"
+      },
+      "total_chlorine_xp": {
+        "name": "全塩素 比例帯 (Xp)"
+      },
+      "total_chlorine_tn": {
+        "name": "全塩素 積分時間 (Tn)"
+      },
+      "conductivity_setpoint": {
+        "name": "導電率 設定値 (W)"
+      },
+      "conductivity_xp": {
+        "name": "導電率 比例帯 (Xp)"
+      },
+      "conductivity_tn": {
+        "name": "導電率 積分時間 (Tn)"
+      },
+      "chlorine_min1": {
+        "name": "遊離塩素 下限値1"
+      },
+      "chlorine_max1": {
+        "name": "遊離塩素 上限値1"
+      },
+      "chlorine_hyst1": {
+        "name": "遊離塩素 ヒステリシス1"
+      },
+      "chlorine_min2": {
+        "name": "遊離塩素 下限値2"
+      },
+      "chlorine_max2": {
+        "name": "遊離塩素 上限値2"
+      },
+      "chlorine_hyst2": {
+        "name": "遊離塩素 ヒステリシス2"
+      },
+      "ph_min1": {
+        "name": "pH 下限値1"
+      },
+      "ph_max1": {
+        "name": "pH 上限値1"
+      },
+      "ph_hyst1": {
+        "name": "pH ヒステリシス1"
+      },
+      "ph_min2": {
+        "name": "pH 下限値2"
+      },
+      "ph_max2": {
+        "name": "pH 上限値2"
+      },
+      "ph_hyst2": {
+        "name": "pH ヒステリシス2"
+      },
+      "orp_min1": {
+        "name": "酸化還元電位 下限値1"
+      },
+      "orp_max1": {
+        "name": "酸化還元電位 上限値1"
+      },
+      "orp_hyst1": {
+        "name": "酸化還元電位 ヒステリシス1"
+      },
+      "orp_min2": {
+        "name": "酸化還元電位 下限値2"
+      },
+      "orp_max2": {
+        "name": "酸化還元電位 上限値2"
+      },
+      "orp_hyst2": {
+        "name": "酸化還元電位 ヒステリシス2"
+      },
+      "total_chlorine_min1": {
+        "name": "全塩素 下限値1"
+      },
+      "total_chlorine_max1": {
+        "name": "全塩素 上限値1"
+      },
+      "total_chlorine_hyst1": {
+        "name": "全塩素 ヒステリシス1"
+      },
+      "total_chlorine_min2": {
+        "name": "全塩素 下限値2"
+      },
+      "total_chlorine_max2": {
+        "name": "全塩素 上限値2"
+      },
+      "total_chlorine_hyst2": {
+        "name": "全塩素 ヒステリシス2"
+      },
+      "conductivity_min1": {
+        "name": "導電率 下限値1"
+      },
+      "conductivity_max1": {
+        "name": "導電率 上限値1"
+      },
+      "conductivity_hyst1": {
+        "name": "導電率 ヒステリシス1"
+      },
+      "conductivity_min2": {
+        "name": "導電率 下限値2"
+      },
+      "conductivity_max2": {
+        "name": "導電率 上限値2"
+      },
+      "conductivity_hyst2": {
+        "name": "導電率 ヒステリシス2"
+      },
+      "temperature_min1": {
+        "name": "温度 下限値1"
+      },
+      "temperature_max1": {
+        "name": "温度 上限値1"
+      },
+      "temperature_hyst1": {
+        "name": "温度 ヒステリシス1"
+      },
+      "system_name": {
+        "name": "システム名"
+      },
+      "software_version": {
+        "name": "ソフトウェアバージョン"
+      },
+      "device_date": {
+        "name": "機器の日付"
+      },
+      "device_time": {
+        "name": "機器の時刻"
+      },
+      "operating_mode": {
+        "name": "遊離塩素 運転モード"
+      },
+      "ph_operating_mode": {
+        "name": "pH 運転モード"
+      },
+      "total_chlorine_operating_mode": {
+        "name": "全塩素 運転モード"
+      },
+      "conductivity_operating_mode": {
+        "name": "導電率 運転モード"
+      },
+      "error_text": {
+        "name": "遊離塩素 異常"
+      },
+      "ph_error_text": {
+        "name": "pH 異常"
+      },
+      "orp_error_text": {
+        "name": "酸化還元電位 異常"
+      },
+      "total_chlorine_error_text": {
+        "name": "全塩素 異常"
+      },
+      "conductivity_error_text": {
+        "name": "導電率 異常"
+      },
+      "chlorine_error_code": {
+        "name": "遊離塩素 異常コード"
+      },
+      "ph_error_code": {
+        "name": "pH 異常コード"
+      },
+      "orp_error_code": {
+        "name": "酸化還元電位 異常コード"
+      },
+      "total_chlorine_error_code": {
+        "name": "全塩素 異常コード"
+      },
+      "conductivity_error_code": {
+        "name": "導電率 異常コード"
+      },
+      "chlorine_unit": {
+        "name": "遊離塩素 単位"
+      },
+      "ph_unit": {
+        "name": "pH 単位"
+      },
+      "orp_unit": {
+        "name": "酸化還元電位 単位"
+      },
+      "total_chlorine_unit": {
+        "name": "全塩素 単位"
+      },
+      "conductivity_unit": {
+        "name": "導電率 単位"
+      },
+      "temperature_unit": {
+        "name": "温度 単位"
+      },
+      "circulation_unit": {
+        "name": "循環 単位"
+      },
+      "analog_input_2_unit": {
+        "name": "アナログ入力2 単位"
+      },
+      "alarm_word": {
+        "name": "警報ワード"
+      },
+      "input_word": {
+        "name": "入力ワード"
+      },
+      "relay_word": {
+        "name": "リレーワード"
+      },
+      "aux_relay_word": {
+        "name": "補助リレーワード"
+      },
+      "chlorine_mode_code": {
+        "name": "遊離塩素 運転モードコード"
+      },
+      "ph_mode_code": {
+        "name": "pH 運転モードコード"
+      },
+      "total_chlorine_mode_code": {
+        "name": "全塩素 運転モードコード"
+      },
+      "conductivity_mode_code": {
+        "name": "導電率 運転モードコード"
+      },
+      "function_word": {
+        "name": "機能ワード"
+      }
+    },
+    "binary_sensor": {
+      "di1": {
+        "name": "デジタル入力1"
+      },
+      "di2": {
+        "name": "デジタル入力2"
+      },
+      "di3": {
+        "name": "デジタル入力3"
+      },
+      "alarm1": {
+        "name": "警報1"
+      },
+      "alarm2": {
+        "name": "警報2"
+      },
+      "alarm3": {
+        "name": "警報3"
+      },
+      "alarm4": {
+        "name": "警報4"
+      },
+      "alarm5": {
+        "name": "警報5"
+      },
+      "alarm6": {
+        "name": "警報6"
+      },
+      "alarm7": {
+        "name": "警報7"
+      },
+      "alarm8": {
+        "name": "警報8"
+      },
+      "relay1": {
+        "name": "リレー K1"
+      },
+      "relay2": {
+        "name": "リレー K2"
+      },
+      "relay3": {
+        "name": "リレー K3"
+      },
+      "relay4": {
+        "name": "リレー K4"
+      },
+      "relay5": {
+        "name": "リレー K5"
+      },
+      "relay6": {
+        "name": "リレー K6"
+      },
+      "relay7": {
+        "name": "リレー K7"
+      },
+      "relay8": {
+        "name": "リレー K8"
+      },
+      "relay21": {
+        "name": "リレー K21"
+      },
+      "relay22": {
+        "name": "リレー K22"
+      },
+      "relay23": {
+        "name": "リレー K23"
+      },
+      "relay24": {
+        "name": "リレー K24"
+      },
+      "sample_water": {
+        "name": "試料水"
+      },
+      "sample_water_stop": {
+        "name": "試料水停止"
+      },
+      "shock_chlorination": {
+        "name": "ショック塩素処理"
+      },
+      "chlorine_problem": {
+        "name": "遊離塩素 異常"
+      },
+      "ph_problem": {
+        "name": "pH 異常"
+      },
+      "orp_problem": {
+        "name": "酸化還元電位 異常"
+      },
+      "total_chlorine_problem": {
+        "name": "全塩素 異常"
+      },
+      "conductivity_problem": {
+        "name": "導電率 異常"
+      }
+    },
+    "number": {
+      "chlorine_setpoint": {
+        "name": "遊離塩素 設定値 (W)"
+      },
+      "chlorine_xp": {
+        "name": "遊離塩素 比例帯 (Xp)"
+      },
+      "chlorine_tn": {
+        "name": "遊離塩素 積分時間 (Tn)"
+      },
+      "ph_setpoint": {
+        "name": "pH 設定値 (W)"
+      },
+      "ph_xp": {
+        "name": "pH 比例帯 (Xp)"
+      },
+      "ph_tn": {
+        "name": "pH 積分時間 (Tn)"
+      },
+      "total_chlorine_setpoint": {
+        "name": "全塩素 設定値 (W)"
+      },
+      "total_chlorine_xp": {
+        "name": "全塩素 比例帯 (Xp)"
+      },
+      "total_chlorine_tn": {
+        "name": "全塩素 積分時間 (Tn)"
+      },
+      "conductivity_setpoint": {
+        "name": "導電率 設定値 (W)"
+      },
+      "conductivity_xp": {
+        "name": "導電率 比例帯 (Xp)"
+      },
+      "conductivity_tn": {
+        "name": "導電率 積分時間 (Tn)"
+      },
+      "chlorine_min1": {
+        "name": "遊離塩素 下限値1"
+      },
+      "chlorine_max1": {
+        "name": "遊離塩素 上限値1"
+      },
+      "chlorine_min2": {
+        "name": "遊離塩素 下限値2"
+      },
+      "chlorine_max2": {
+        "name": "遊離塩素 上限値2"
+      },
+      "ph_min1": {
+        "name": "pH 下限値1"
+      },
+      "ph_max1": {
+        "name": "pH 上限値1"
+      },
+      "ph_min2": {
+        "name": "pH 下限値2"
+      },
+      "ph_max2": {
+        "name": "pH 上限値2"
+      },
+      "orp_min1": {
+        "name": "酸化還元電位 下限値1"
+      },
+      "orp_max1": {
+        "name": "酸化還元電位 上限値1"
+      },
+      "orp_min2": {
+        "name": "酸化還元電位 下限値2"
+      },
+      "orp_max2": {
+        "name": "酸化還元電位 上限値2"
+      },
+      "total_chlorine_min1": {
+        "name": "全塩素 下限値1"
+      },
+      "total_chlorine_max1": {
+        "name": "全塩素 上限値1"
+      },
+      "total_chlorine_min2": {
+        "name": "全塩素 下限値2"
+      },
+      "total_chlorine_max2": {
+        "name": "全塩素 上限値2"
+      },
+      "conductivity_min1": {
+        "name": "導電率 下限値1"
+      },
+      "conductivity_max1": {
+        "name": "導電率 上限値1"
+      },
+      "conductivity_min2": {
+        "name": "導電率 下限値2"
+      },
+      "conductivity_max2": {
+        "name": "導電率 上限値2"
+      },
+      "temperature_min1": {
+        "name": "温度 下限値1"
+      },
+      "temperature_max1": {
+        "name": "温度 上限値1"
+      }
+    },
+    "button": {
+      "shock_start_stop": {
+        "name": "ショック塩素処理の開始・停止"
+      }
+    }
+  }
+}

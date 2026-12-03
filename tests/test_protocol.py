@@ -461,6 +461,18 @@ class FlowProfileTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(result.measurements["ph_setpoint"].unit)
         self.assertEqual(result.measurements["chlorine_setpoint"].unit, "mg/L")
 
+    async def test_temperature_unit_bytes(self):
+        for degree_byte in (0xB0, 0xF8):
+            for scale in ("C", "F"):
+                with self.subTest(degree_byte=degree_byte, scale=scale):
+                    self.controller.registers[400177] = ord(scale) << 8 | degree_byte
+                    result = await self.snapshot()
+                    self.assertEqual(result.values["temperature_unit"], "°" + scale)
+                    for key, point in result.measurements.items():
+                        if key.startswith("temperature"):
+                            self.assertEqual(point.unit, "°" + scale, key)
+                    self.assertEqual(result.measurements["temperature"].value, 26.5)
+
     async def test_custom_system_name_and_swapped_firmware(self):
         result = await self.snapshot()
         self.assertEqual(result.system_name, "Pool")
@@ -468,6 +480,34 @@ class FlowProfileTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.values["device_date"], "25.11.2026")
         # Do not copy the installation-specific +10 hour workaround.
         self.assertEqual(result.values["device_time"], "08:51")
+
+    async def test_status_language_changes_without_changing_codes(self):
+        self.controller.registers[400308] = 1 << 6
+        self.controller.registers[400309] = 0
+        for language, labels, expected_auto in (
+            ("en-GB", api.ENGLISH, "Automatic"), ("de-AT", api.GERMAN, "Automatik"),
+            ("fr-CA", api.FRENCH, "Automatique"), ("ja", api.JAPANESE, "自動"),
+            ("sv", api.ENGLISH, "Automatic"),
+        ):
+            self.assertEqual(set(labels.errors), set(api.GERMAN.errors))
+            self.assertEqual(len(labels.modes), 16)
+            result = await self.client.async_snapshot(["ph"], language=language)
+            self.assertEqual(result.values["ph_error_text"], labels.no_errors)
+            self.assertEqual(result.values["error_text"], labels.unknown_bit.format(bit=6))
+            self.assertEqual(result.values["chlorine_error_code"], 64)
+            self.assertIn(expected_auto, result.details["operating_mode"])
+            self.assertEqual(result.values["operating_mode"], ", ".join(result.details["operating_mode"]))
+            self.assertEqual(result.values["ph_operating_mode"], labels.idle)
+
+    async def test_degree_symbols_on_other_channels(self):
+        self.text(221, "┬░C", 10)
+        self.text(161, "░", 10)
+        result = await self.snapshot()
+        self.assertEqual(result.values["analog_input_2_unit"], "°C")
+        self.assertEqual(result.measurements["analog_input_2_range_max"].unit, "°C")
+        self.assertEqual(result.values["conductivity_unit"], "°")
+        self.assertEqual(result.measurements["conductivity_setpoint"].unit, "°")
+        self.assertEqual(result.values["ph_unit"], "pH")
 
     async def test_digital_inputs_alarms_and_sample_water_polarity(self):
         bits = (await self.snapshot()).binaries
@@ -550,20 +590,31 @@ class WriteTests(unittest.IsolatedAsyncioTestCase):
     def writes(self):
         return [request for request in self.controller.requests if request[0] != 3]
 
-    async def test_all_45_documented_float_writes(self):
-        expected_addresses = {*range(999, 1023, 2), *range(1049, 1115, 2)}
+    async def test_supported_float_writes(self):
+        expected_addresses = {*range(999, 1023, 2), *range(1049, 1110, 6), *range(1051, 1112, 6)}
         self.assertEqual({point.address for point in api.WRITE_POINTS.values()}, expected_addresses)
         for key, point in api.WRITE_POINTS.items():
-            value = 0.5 if point.kind.startswith("hyst") else 2
             self.client._last_write = -math.inf
-            self.assertTrue(await self.client.async_write_number(key, value), key)
+            self.assertTrue(await self.client.async_write_number(key, 2), key)
             actual = [self.controller.registers[400001 + point.address + i] for i in range(2)]
-            self.assertEqual(actual, [0, 0x3F00 if value == 0.5 else 0x4000], key)
-        self.assertEqual(len(self.writes()), 45)
+            self.assertEqual(actual, [0, 0x4000], key)
+        self.assertEqual(len(self.writes()), 34)
         self.assertTrue(all(request[0] == 16 and request[2:] == (2, 1) for request in self.writes()))
 
     async def test_unchanged_float_is_not_written(self):
         self.assertFalse(await self.client.async_write_number("chlorine_setpoint", 1.25))
+        self.assertEqual(self.writes(), [])
+
+    async def test_all_hysteresis_registers_read_only(self):
+        keys = [key for key in api.FLOW_POINTS if "_hyst" in key]
+        self.assertEqual(len(keys), 11)
+        for key in keys:
+            with self.subTest(key=key), self.assertRaises(api.EvoquaError):
+                await self.client.async_write_number(key, 0.2)
+        self.assertEqual(self.controller.connections, 0)
+        result = await self.snapshot()
+        for key in keys:
+            self.assertEqual(result.measurements[key].value, 1.25, key)
         self.assertEqual(self.writes(), [])
 
     async def test_read_only_unknown_and_invalid_values_never_write(self):

@@ -1,4 +1,4 @@
-"""Explicit controls for the 45 documented RW FLOAT registers."""
+"""Controls for the verified setpoint, tuning and limit registers."""
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.const import EntityCategory
@@ -51,8 +51,6 @@ class EvoquaNumber(EvoquaEntity, NumberEntity):
         high = values[point.channel + "_range_max"].value
         if low is None or high is None or low >= high:
             return 0, 0
-        if point.kind.startswith("hyst"):
-            return 0.000001, high - low
         if point.kind.startswith(("min", "max")):
             suffix = ("max" if point.kind.startswith("min") else "min") + point.kind[-1]
             peer = values[point.channel + "_" + suffix].value
@@ -72,11 +70,8 @@ class EvoquaNumber(EvoquaEntity, NumberEntity):
     @property
     def extra_state_attributes(self):
         point = WRITE_POINTS[self.key]
-        attrs = {"modbus_register": 400001 + point.address, "modbus_wire_address": point.address,
-                 "byte_order": "CDAB", "write_function": "FC16"}
-        if point.kind.startswith("hyst"):
-            attrs["device_constraint"] = "1..25 display digits; value uses device engineering units"
-        return attrs
+        return {"modbus_register": 400001 + point.address, "modbus_wire_address": point.address,
+                "byte_order": "CDAB", "write_function": "FC16"}
 
     async def async_set_native_value(self, value):
         await self.coordinator.async_write_number(self.key, value)

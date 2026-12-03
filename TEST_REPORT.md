@@ -1,4 +1,15 @@
-# Prüfstand – Version 0.1.5
+# Prüfbericht
+
+## Version 0.1.6
+
+45 Protokolltests liefen lokal mit simuliertem Modbus-Transport erfolgreich.
+Der Schreibtest prüft alle 34 freigegebenen FLOAT-Adressen. Ein separater
+Regressionstest liest alle elf Hysteresewerte und bestätigt für jeden, dass ein
+Schreibaufruf bereits vor dem Verbindungsaufbau abgewiesen wird. Die Prüfung
+der Metadaten und der Übersetzungen sowie die Python-Syntaxprüfung waren erfolgreich.
+Die Home-Assistant- und GitHub-Actions-Ergebnisse unten gehören zu v0.1.5.
+
+## Version 0.1.5
 
 ## Lokale Prüfungen
 
@@ -36,11 +47,13 @@ Private IPs und vollständige Workflows sind nicht Teil des öffentlichen Projek
 
 0.1.5 korrigiert die Messwertabfragen aus dem ursprünglichen Flow gemäß Anleitung:
 einbasierte Handbuchregister und CDAB statt des um ein Register verschobenen ABCD.
-Softwaretests bestätigen diese dokumentierte Zuordnung. Ein Abgleich der neuen
-Integration mit tatsächlichen Rohregistern und Geräteanzeige steht noch aus.
-Die lokale Umgebung erlaubt keinen direkten Socket-Zugriff auf die Anlage.
-Es wurden keine Parameter einer echten Anlage geändert und keine echten
-Dosieraktionen ausgelöst. HA-/Node-RED-Konfigurationen wurden nicht verändert.
+Die Softwaretests prüfen diese Zuordnung mit simulierten Rohregistern.
+
+Separater Betreibertest am Evoqua 700P mit Firmware v2.06 und Integration v0.1.5:
+Geänderte Sollwerte, Xp/Tn und Alarmgrenzen waren am Gerätedisplay sichtbar.
+Bei der Hysterese stimmten Schreibwert, Geräteanzeige und Rücklesewert in HA
+überein (jeweils 0,2). Messkanal, Einheit und konfigurierter Messbereich wurden
+nicht angegeben. Der Betreiber bestätigte auch die Funktion des Stoßchlorungsbefehls.
 
 Die exakte Umrechnung der Hysteresegrenze 1–25 Anzeigedigits ist bei variablen
 Messbereichen nicht per Modbus beschrieben. Roh-FLOAT in Geräteeinheit, positive

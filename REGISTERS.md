@@ -65,37 +65,37 @@ FLOAT und UINT32: CDAB (Low-Word zuerst); Text: CP437, Bytes je Wort vertauscht.
 | `conductivity_tn` | 401022 | 1021 | RW | Sensor + Number (FC16) |
 | `chlorine_min1` | 401050 | 1049 | RW | Sensor + Number (FC16) |
 | `chlorine_max1` | 401052 | 1051 | RW | Sensor + Number (FC16) |
-| `chlorine_hyst1` | 401054 | 1053 | RW | Sensor + Number (FC16) |
+| `chlorine_hyst1` | 401054 | 1053 | RW | Sensor (FC03) |
 | `chlorine_min2` | 401056 | 1055 | RW | Sensor + Number (FC16) |
 | `chlorine_max2` | 401058 | 1057 | RW | Sensor + Number (FC16) |
-| `chlorine_hyst2` | 401060 | 1059 | RW | Sensor + Number (FC16) |
+| `chlorine_hyst2` | 401060 | 1059 | RW | Sensor (FC03) |
 | `ph_min1` | 401062 | 1061 | RW | Sensor + Number (FC16) |
 | `ph_max1` | 401064 | 1063 | RW | Sensor + Number (FC16) |
-| `ph_hyst1` | 401066 | 1065 | RW | Sensor + Number (FC16) |
+| `ph_hyst1` | 401066 | 1065 | RW | Sensor (FC03) |
 | `ph_min2` | 401068 | 1067 | RW | Sensor + Number (FC16) |
 | `ph_max2` | 401070 | 1069 | RW | Sensor + Number (FC16) |
-| `ph_hyst2` | 401072 | 1071 | RW | Sensor + Number (FC16) |
+| `ph_hyst2` | 401072 | 1071 | RW | Sensor (FC03) |
 | `orp_min1` | 401074 | 1073 | RW | Sensor + Number (FC16) |
 | `orp_max1` | 401076 | 1075 | RW | Sensor + Number (FC16) |
-| `orp_hyst1` | 401078 | 1077 | RW | Sensor + Number (FC16) |
+| `orp_hyst1` | 401078 | 1077 | RW | Sensor (FC03) |
 | `orp_min2` | 401080 | 1079 | RW | Sensor + Number (FC16) |
 | `orp_max2` | 401082 | 1081 | RW | Sensor + Number (FC16) |
-| `orp_hyst2` | 401084 | 1083 | RW | Sensor + Number (FC16) |
+| `orp_hyst2` | 401084 | 1083 | RW | Sensor (FC03) |
 | `total_chlorine_min1` | 401086 | 1085 | RW | Sensor + Number (FC16) |
 | `total_chlorine_max1` | 401088 | 1087 | RW | Sensor + Number (FC16) |
-| `total_chlorine_hyst1` | 401090 | 1089 | RW | Sensor + Number (FC16) |
+| `total_chlorine_hyst1` | 401090 | 1089 | RW | Sensor (FC03) |
 | `total_chlorine_min2` | 401092 | 1091 | RW | Sensor + Number (FC16) |
 | `total_chlorine_max2` | 401094 | 1093 | RW | Sensor + Number (FC16) |
-| `total_chlorine_hyst2` | 401096 | 1095 | RW | Sensor + Number (FC16) |
+| `total_chlorine_hyst2` | 401096 | 1095 | RW | Sensor (FC03) |
 | `conductivity_min1` | 401098 | 1097 | RW | Sensor + Number (FC16) |
 | `conductivity_max1` | 401100 | 1099 | RW | Sensor + Number (FC16) |
-| `conductivity_hyst1` | 401102 | 1101 | RW | Sensor + Number (FC16) |
+| `conductivity_hyst1` | 401102 | 1101 | RW | Sensor (FC03) |
 | `conductivity_min2` | 401104 | 1103 | RW | Sensor + Number (FC16) |
 | `conductivity_max2` | 401106 | 1105 | RW | Sensor + Number (FC16) |
-| `conductivity_hyst2` | 401108 | 1107 | RW | Sensor + Number (FC16) |
+| `conductivity_hyst2` | 401108 | 1107 | RW | Sensor (FC03) |
 | `temperature_min1` | 401110 | 1109 | RW | Sensor + Number (FC16) |
 | `temperature_max1` | 401112 | 1111 | RW | Sensor + Number (FC16) |
-| `temperature_hyst1` | 401114 | 1113 | RW | Sensor + Number (FC16) |
+| `temperature_hyst1` | 401114 | 1113 | RW | Sensor (FC03) |
 
 ## Text und Status
 
@@ -135,17 +135,15 @@ unbenannte Fehlerbits bleiben als unbekanntes Bit erkennbar. Stoßchlorung aktiv
 
 ## Schreibverhalten
 
-45 FLOAT-Bedienelemente: 12 Regelparameter und 33 Grenzen/Hysteresen. Ein Start/Stopp-Button.
+34 FLOAT-Bedienelemente für 12 Regelparameter und 22 Grenzwerte sowie ein Start/Stopp-Button.
 Nur auf ausdrückliche Bedienung; keine Schreibzugriffe beim Einrichten, Starten oder Abfragen.
 Vor Zahlenänderungen werden Identität, aktueller Wert und nötige Grenzen frisch gelesen.
 Xp 0–1000 %, Tn 0–100 min (0 deaktiviert Tn). Sollwert im Gerätemessbereich;
 Min/Max innerhalb des Messbereichs und des zugehörigen Grenzwertpaars.
 
-Hysterese wird als unveränderter FLOAT in der Geräteeinheit angeboten. Die Anleitung nennt
-1–25 Anzeigedigits; die variable Anzeigeschrittweite ist nicht per Modbus dokumentiert.
-Darum erfolgt keine erfundene Digit-Umrechnung. HA prüft positiv und höchstens Messbereichsspanne;
-die konkrete 1–25-Digit-Grenze muss am Gerät geprüft werden. Nur vom Gerät exakt zurückgelesene
-FLOAT-Werte gelten als bestätigt. Ein abweichender oder verworfener Wert ergibt einen Fehler.
+Die elf Hystereseregister sind im Handbuch als RW bezeichnet. Ab v0.1.6 liest die
+Integration sie ausschließlich per FC03. Die Schrittweite für die zulässigen
+1–25 Anzeigeschritte ist über die Messbereiche hinweg nicht belegt.
 
 FLOAT wird atomar über FC16 in zwei Register geschrieben. Identische kodierte Werte werden übersprungen.
 Höchstens ein Schreibversuch pro Sekunde. Auch nach Timeout kein automatischer Wiederholversuch.

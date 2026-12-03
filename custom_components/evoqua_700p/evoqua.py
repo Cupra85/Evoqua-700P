@@ -81,7 +81,7 @@ class WritePoint:
     kind: str
 
 
-WRITE_POINTS = {}
+PARAMETER_POINTS = {}
 for _i, _key in enumerate(CONTROL_CHANNELS):
     for _j, (_suffix, _label, _unit) in enumerate((
         ("setpoint", "Sollwert (W)", None), ("xp", "P-Anteil (Xp)", "%"),
@@ -91,7 +91,7 @@ for _i, _key in enumerate(CONTROL_CHANNELS):
         _address = 999 + _i * 6 + _j * 2
         FLOW_POINTS[_point_key] = ReadPoint(_address, f"{CHANNELS[_key].label} {_label}", _unit)
         POINT_CHANNEL[_point_key] = _key
-        WRITE_POINTS[_point_key] = WritePoint(_address, _key, _suffix)
+        PARAMETER_POINTS[_point_key] = WritePoint(_address, _key, _suffix)
 for _i, _key in enumerate((*CHEMICALS, "temperature")):
     for _j, (_suffix, _label) in enumerate((
         ("min1", "Min1"), ("max1", "Max1"), ("hyst1", "Hysterese1"),
@@ -103,7 +103,11 @@ for _i, _key in enumerate((*CHEMICALS, "temperature")):
         _address = 1049 + _i * 12 + _j * 2
         FLOW_POINTS[_point_key] = ReadPoint(_address, f"{CHANNELS[_key].label} {_label}")
         POINT_CHANNEL[_point_key] = _key
-        WRITE_POINTS[_point_key] = WritePoint(_address, _key, _suffix)
+        PARAMETER_POINTS[_point_key] = WritePoint(_address, _key, _suffix)
+WRITE_POINTS = {
+    key: point for key, point in PARAMETER_POINTS.items()
+    if point.kind in {"setpoint", "xp", "tn", "min1", "max1", "min2", "max2"}
+}
 FUNCTION_ADDRESS = 1999
 SHOCK_MASK = 0x0200
 
@@ -127,6 +131,76 @@ ERROR_NAMES = {
     27: "Stellglied stetig Fehler", 28: "Flockung Fehler", 29: "Hochchlorung Fehler",
     30: "Analog Hardware Fehler", 31: "Speicherfehler",
 }
+@dataclass(frozen=True)
+class StatusText:
+    modes: tuple[str, ...]
+    errors: dict[int, str]
+    idle: str
+    no_errors: str
+    unknown_bit: str
+    summary: str
+
+
+GERMAN = StatusText(MODE_NAMES, ERROR_NAMES, "Keine Aktivität", "Keine Fehler",
+                    "Unbekanntes Bit {bit}", "{count} aktive Meldungen")
+ENGLISH = StatusText(
+    ("Manual", "Automatic", "Controller off", "Adaptation in progress",
+     "Actuator calibration in progress", "Controller stopped (Yout=0%)",
+     "Controller output frozen", "Controller Yout=100%", "Controller Yout=2xYout",
+     "Handwheel unlocked", "Actuator potentiometer fault", "Eco mode changeover",
+     "High chlorination active", "Controller standby", "Cedox controller active",
+     "Shock chlorination active"),
+    {0: "Zero-point calibration", 1: "DPD calibration", 2: "pH 7 calibration",
+     3: "pH X calibration", 4: "Calibration error", 5: "Offset calibration",
+     7: "Cell fault", 8: "Factory calibration error", 9: "Measurement below range",
+     10: "Measurement above range", 11: "Setpoint error", 12: "Limit error",
+     13: "HOCl error", 14: "Total chlorine communication error", 15: "Overfeed",
+     16: "Adaptation error", 17: "CAN communication error", 18: "Temperature error",
+     20: "No sample water", 21: "Actuator fault", 22: "Actuator calibration error",
+     23: "Load fault on mA output 1", 24: "Load fault on mA output 2",
+     25: "Load fault on mA output 3", 26: "Load fault on mA output 4",
+     27: "Continuous actuator fault", 28: "Flocculation error",
+     29: "High chlorination error", 30: "Analog hardware fault", 31: "Memory error"},
+    "No activity", "No errors", "Unknown bit {bit}", "{count} active messages",
+)
+
+FRENCH = StatusText(
+    ("Manuel", "Automatique", "Régulateur arrêté", "Adaptation en cours",
+     "Étalonnage du servomoteur en cours", "Régulation arrêtée (Yout=0%)",
+     "Sortie du régulateur figée", "Régulateur Yout=100%", "Régulateur Yout=2xYout",
+     "Volant déverrouillé", "Défaut du potentiomètre du servomoteur", "Commutation en mode éco",
+     "Chloration renforcée active", "Régulateur en veille", "Régulateur Cedox actif",
+     "Chloration choc active"),
+    {0: "Étalonnage du zéro", 1: "Étalonnage DPD", 2: "Étalonnage pH 7",
+     3: "Étalonnage pH X", 4: "Erreur d’étalonnage", 5: "Étalonnage du décalage",
+     7: "Défaut de cellule", 8: "Erreur d’étalonnage en usine", 9: "Mesure sous la plage",
+     10: "Mesure au-dessus de la plage", 11: "Erreur de consigne", 12: "Erreur de seuil",
+     13: "Erreur HOCl", 14: "Défaut de communication du chlore total", 15: "Surdosage",
+     16: "Erreur d’adaptation", 17: "Défaut de communication CAN", 18: "Défaut de température",
+     20: "Absence d’eau de mesure", 21: "Défaut du servomoteur", 22: "Défaut d’étalonnage du servomoteur",
+     23: "Défaut de charge de la sortie mA 1", 24: "Défaut de charge de la sortie mA 2",
+     25: "Défaut de charge de la sortie mA 3", 26: "Défaut de charge de la sortie mA 4",
+     27: "Défaut de l’actionneur continu", 28: "Défaut de floculation", 29: "Défaut de chloration renforcée",
+     30: "Défaut matériel analogique", 31: "Erreur mémoire"},
+    "Aucune activité", "Aucun défaut", "Bit inconnu {bit}", "{count} messages actifs",
+)
+JAPANESE = StatusText(
+    ("手動", "自動", "制御停止", "自動調整中", "アクチュエータ校正中", "制御停止（Yout=0%）",
+     "制御出力保持", "制御出力 Yout=100%", "制御出力 Yout=2xYout", "ハンドルロック解除",
+     "アクチュエータのポテンショメータ異常", "エコモード切替", "高濃度塩素処理中",
+     "制御待機", "Cedox制御中", "ショック塩素処理中"),
+    {0: "ゼロ点校正", 1: "DPD校正", 2: "pH 7校正", 3: "pH X校正", 4: "校正エラー",
+     5: "オフセット校正", 7: "セル異常", 8: "工場校正エラー", 9: "測定範囲下限未満",
+     10: "測定範囲上限超過", 11: "設定値エラー", 12: "しきい値エラー", 13: "HOCl異常",
+     14: "全塩素通信異常", 15: "過剰注入", 16: "自動調整エラー", 17: "CAN通信異常",
+     18: "温度異常", 20: "試料水なし", 21: "アクチュエータ異常", 22: "アクチュエータ校正エラー",
+     23: "mA出力1負荷異常", 24: "mA出力2負荷異常", 25: "mA出力3負荷異常",
+     26: "mA出力4負荷異常", 27: "連続制御アクチュエータ異常", 28: "凝集処理異常",
+     29: "高濃度塩素処理異常", 30: "アナログ回路異常", 31: "メモリ異常"},
+    "動作なし", "異常なし", "未定義ビット {bit}", "有効なメッセージ {count} 件",
+)
+STATUS_LANGUAGES = {"de": GERMAN, "en": ENGLISH, "fr": FRENCH, "ja": JAPANESE}
+
 MODE_KEYS = {"chlorine": "operating_mode", "ph": "ph_operating_mode",
              "total_chlorine": "total_chlorine_operating_mode",
              "conductivity": "conductivity_operating_mode"}
@@ -207,8 +281,13 @@ def decode_text(words: list[int]) -> str:
     return raw.decode("cp437").split("\x00", 1)[0].strip()
 
 
+def unit_text(text: str) -> str:
+    # Degree symbols can arrive as CP437, Latin-1 or UTF-8 in a CP437 unit field.
+    return text.strip().replace("┬░", "°").replace("░", "°").replace("º", "°")
+
+
 def normalize_unit(unit: str) -> str | None:
-    unit = unit.strip().replace("μ", "µ")
+    unit = unit_text(unit).replace("μ", "µ")
     if unit in ("", "-", "--", "pH"):
         return None
     aliases = {"mg/l": "mg/L", "mg/L": "mg/L", "m3/h": "m³/h"}
@@ -304,6 +383,7 @@ class EvoquaClient:
 
     async def async_snapshot(
         self, channels: list[str] | tuple[str, ...], include_status: bool = False,
+        *, language: str = "de",
     ) -> Snapshot:
         """Read identity and selected channels; propagate errors atomically."""
         if not channels or any(key not in CHANNELS for key in channels):
@@ -314,7 +394,9 @@ class EvoquaClient:
                 async with asyncio.timeout(self.timeout):
                     reader, writer = await asyncio.open_connection(self.host, self.port)
                 if self.profile == FLOW_PROFILE:
-                    return await self._read_flow_snapshot(reader, writer)
+                    base_language = language.lower().replace("_", "-").split("-")[0]
+                    labels = STATUS_LANGUAGES.get(base_language, ENGLISH)
+                    return await self._read_flow_snapshot(reader, writer, labels)
                 info = await self._read(reader, writer, 400001, 15)
                 name = decode_text(info[:10])
                 software = decode_text(info[10:15])
@@ -361,7 +443,7 @@ class EvoquaClient:
             raise InvalidDevice("Missing system name or unsupported firmware identification")
         return name, software
 
-    async def _read_flow_snapshot(self, reader, writer) -> Snapshot:
+    async def _read_flow_snapshot(self, reader, writer, labels: StatusText) -> Snapshot:
         """All meaningful registers in the v2 manual; reserved slots excluded."""
         async def read(address, count):
             return await self._read(reader, writer, 400001 + address, count)
@@ -382,9 +464,10 @@ class EvoquaClient:
         units = {}
         for key, channel in CHANNELS.items():
             words = await optional(channel.register - 400001, 15 if key in CHEMICALS else 11)
-            unit = normalize_unit(flow_text(words[2:7])) if words else None
+            display_unit = unit_text(flow_text(words[2:7])) if words else None
+            unit = normalize_unit(display_unit) if display_unit is not None else None
             units[key] = unit
-            values[f"{key}_unit"] = flow_text(words[2:7]) if words else None
+            values[f"{key}_unit"] = display_unit
             for point_key, point in FLOW_POINTS.items():
                 if point.address >= 999 or POINT_CHANNEL.get(point_key) != key:
                     continue
@@ -393,7 +476,7 @@ class EvoquaClient:
                 measurements[point_key] = Measurement(value, point.unit or unit)
         floc = await optional(189, 2)
         measurements["flocculation_dosing"] = Measurement(decode_float(floc, "CDAB") if floc else None, "%")
-        for key, point in WRITE_POINTS.items():
+        for key, point in PARAMETER_POINTS.items():
             words = await optional(point.address, 2)
             measurements[key] = Measurement(decode_float(words, "CDAB") if words else None,
                                             FLOW_POINTS[key].unit or units[point.channel])
@@ -404,9 +487,9 @@ class EvoquaClient:
         details = {}
         for i, channel in enumerate(CONTROL_CHANNELS):
             mode = words[4 + i]
-            flags = [label for bit, label in enumerate(MODE_NAMES) if mode & (1 << bit)]
+            flags = [label for bit, label in enumerate(labels.modes) if mode & (1 << bit)]
             key = MODE_KEYS[channel]
-            values[key] = compact_flags(flags, "Keine Aktivität")
+            values[key] = compact_flags(flags, labels.idle, labels.summary)
             details[key] = flags
         binaries = {
             **{f"di{i}": bool(inputs & (1 << (i - 1))) for i in range(1, 4)},
@@ -419,9 +502,10 @@ class EvoquaClient:
         for i, channel in enumerate(CHEMICALS):
             error = int.from_bytes(ordered_bytes(words[8+i*2:10+i*2], "CDAB"), "big")
             status[400308 + i*2] = error
-            flags = [ERROR_NAMES.get(bit, f"Unbekanntes Bit {bit}") for bit in range(32) if error & (1 << bit)]
+            flags = [labels.errors.get(bit, labels.unknown_bit.format(bit=bit))
+                     for bit in range(32) if error & (1 << bit)]
             key = ERROR_KEYS[channel]
-            values[key] = compact_flags(flags, "Keine Fehler")
+            values[key] = compact_flags(flags, labels.no_errors, labels.summary)
             values[f"{channel}_error_code"] = error
             details[key] = flags
             binaries[f"{channel}_problem"] = bool(error)
@@ -433,8 +517,6 @@ class EvoquaClient:
         """Write one allowlisted FLOAT, fresh bounds, no retry, verified readback.
 
         False means identical encoded value: no EEPROM write was sent.
-        Hysteresis is the engineering-unit FLOAT, not a guessed digit conversion.
-        The device remains responsible for its 1..25 display-digit constraint.
         """
         if self.profile != FLOW_PROFILE or self.register_base != 400001 or key not in WRITE_POINTS:
             raise EvoquaError("This register is not writable")
@@ -477,8 +559,6 @@ class EvoquaClient:
         low, high = decode_float(words[:2], "CDAB"), decode_float(words[2:], "CDAB")
         if low is None or high is None or low >= high:
             raise EvoquaError("Cannot validate the device measuring range")
-        if point.kind.startswith("hyst"):
-            return 0.000001, high - low
         if point.kind.startswith(("min", "max")):
             other_kind = ("max" if point.kind.startswith("min") else "min") + point.kind[-1]
             other = WRITE_POINTS[f"{point.channel}_{other_kind}"]
@@ -538,7 +618,7 @@ def flow_text(words: list[int], pattern: str | None = None) -> str:
     return candidates[0] or candidates[1]
 
 
-def compact_flags(flags: list[str], empty: str) -> str:
+def compact_flags(flags: list[str], empty: str, summary: str = "{count} aktive Meldungen") -> str:
     """HA states are limited to 255 characters; keep full flags in attributes."""
     joined = ", ".join(flags) or empty
-    return joined if len(joined) <= 255 else f"{len(flags)} aktive Meldungen"
+    return joined if len(joined) <= 255 else summary.format(count=len(flags))
