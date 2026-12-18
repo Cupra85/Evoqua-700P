@@ -4,7 +4,7 @@ from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.const import EntityCategory
 
 from .entity import EvoquaEntity
-from .evoqua import WRITE_POINTS
+from .evoqua import WRITE_POINTS, supports_writes
 
 PARALLEL_UPDATES = 1
 
@@ -64,8 +64,10 @@ class EvoquaNumber(EvoquaEntity, NumberEntity):
 
     @property
     def available(self):
+        if not super().available or not supports_writes(self.coordinator.data.software):
+            return False
         low, high = self._bounds()
-        return super().available and self.native_value is not None and low <= high and (low, high) != (0, 0)
+        return self.native_value is not None and low <= high and (low, high) != (0, 0)
 
     @property
     def extra_state_attributes(self):

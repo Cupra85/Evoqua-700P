@@ -4,6 +4,7 @@ from homeassistant.components.button import ButtonEntity
 from homeassistant.const import EntityCategory
 
 from .entity import EvoquaEntity
+from .evoqua import supports_writes
 
 PARALLEL_UPDATES = 1
 
@@ -18,7 +19,11 @@ class EvoquaShockButton(EvoquaEntity, ButtonEntity):
 
     @property
     def available(self):
-        return super().available and self.coordinator.data.values.get("function_word") is not None
+        return (
+            super().available
+            and supports_writes(self.coordinator.data.software)
+            and self.coordinator.data.values.get("function_word") is not None
+        )
 
     @property
     def extra_state_attributes(self):

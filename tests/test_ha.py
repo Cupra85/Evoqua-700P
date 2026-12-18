@@ -1,5 +1,6 @@
 """Real Home Assistant config flow, platform setup and migration tests."""
 
+from dataclasses import replace
 from unittest.mock import patch
 
 import pytest
@@ -150,4 +151,22 @@ async def test_write_error_propagates_without_retry(hass):
         with pytest.raises(HomeAssistantError):
             await hass.services.async_call("number", "set_value", {"entity_id": number, "value": 2}, blocking=True)
         write.assert_awaited_once()
+        assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_controls_follow_firmware_changes(hass):
+    entry = MockConfigEntry(domain=DOMAIN, version=2, data={"host": "192.0.2.10"})
+    entry.add_to_hass(hass)
+    legacy = replace(snapshot(), software="V:1.99")
+    with patch("custom_components.evoqua_700p.evoqua.EvoquaClient.async_snapshot", return_value=legacy):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        for version, enabled in (("V:1.99", False), ("V2.00", True), ("V:1.31", False)):
+            entry.runtime_data.async_set_updated_data(replace(legacy, software=version))
+            states = hass.states.async_all()
+            controls = [s for s in states if s.domain in ("number", "button")]
+            assert len(controls) == 35
+            assert all((s.state != "unavailable") == enabled for s in controls)
+            assert any(s.domain == "sensor" and s.state == "1.25" for s in states)
         assert await hass.config_entries.async_unload(entry.entry_id)

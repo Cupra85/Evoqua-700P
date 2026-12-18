@@ -294,6 +294,12 @@ def normalize_unit(unit: str) -> str | None:
     return aliases.get(unit, unit)
 
 
+def supports_writes(software: str) -> bool:
+    """Only the v2.00 and newer register map is documented for writes."""
+    version = re.fullmatch(r"V\s*:?\s*(\d+)\.(\d+)", software, re.IGNORECASE)
+    return version is not None and tuple(map(int, version.groups())) >= (2, 0)
+
+
 class EvoquaClient:
     """Serialized connections; FC03 reads, allowlisted FC16/FC06 writes.
 
@@ -443,6 +449,12 @@ class EvoquaClient:
             raise InvalidDevice("Missing system name or unsupported firmware identification")
         return name, software
 
+    async def _require_write_firmware(self, reader, writer):
+        """Check the connected device again, even after a successful poll."""
+        _, software = await self._identity(reader, writer)
+        if not supports_writes(software):
+            raise InvalidDevice("Writing requires 700 P firmware 2.00 or newer")
+
     async def _read_flow_snapshot(self, reader, writer, labels: StatusText) -> Snapshot:
         """All meaningful registers in the v2 manual; reserved slots excluded."""
         async def read(address, count):
@@ -524,7 +536,7 @@ class EvoquaClient:
             raise EvoquaError("Enter a finite numeric value")
         point = WRITE_POINTS[key]
         async with self._connection() as (reader, writer):
-            await self._identity(reader, writer)
+            await self._require_write_firmware(reader, writer)
             current = await self._read(reader, writer, 400001 + point.address, 2)
             low, high = await self._write_bounds(reader, writer, key)
             if not low <= value <= high:
@@ -586,7 +598,7 @@ class EvoquaClient:
         if self.profile != FLOW_PROFILE or self.register_base != 400001:
             raise EvoquaError("Writes require the documented 700 P profile")
         async with self._connection() as (reader, writer):
-            await self._identity(reader, writer)
+            await self._require_write_firmware(reader, writer)
             current = (await self._read(reader, writer, 402000, 1))[0]
             if current & SHOCK_MASK:
                 raise EvoquaError("Start/Stop command is still set; inspect the device before repeating")

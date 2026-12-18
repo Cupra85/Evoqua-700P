@@ -135,6 +135,10 @@ unbenannte Fehlerbits bleiben als unbekanntes Bit erkennbar. Stoßchlorung aktiv
 
 ## Schreibverhalten
 
+Ab v0.1.7 sind FC16 und FC06 nur mit Gerätefirmware ab 2.00 verfügbar.
+Der Client prüft vor jedem Befehl die aktuelle Softwareversion aus Register 400011.
+Firmware 1.31 bis 1.99 unterstützt die Integration ausschließlich lesend.
+
 34 FLOAT-Bedienelemente für 12 Regelparameter und 22 Grenzwerte sowie ein Start/Stopp-Button.
 Nur auf ausdrückliche Bedienung; keine Schreibzugriffe beim Einrichten, Starten oder Abfragen.
 Vor Zahlenänderungen werden Identität, aktueller Wert und nötige Grenzen frisch gelesen.
