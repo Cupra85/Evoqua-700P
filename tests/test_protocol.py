@@ -690,6 +690,30 @@ class WriteTests(unittest.IsolatedAsyncioTestCase):
             await self.client.async_shock_toggle()
         self.assertEqual(len(self.writes()), 1)
 
+    async def test_legacy_firmware_readable_but_refuses_both_commands(self):
+        for version in ("V:1.31", "V1.99"):
+            self.text(10, version, 10)
+            self.assertEqual((await self.snapshot()).software, version)
+            with self.assertRaises(api.InvalidDevice):
+                await self.client.async_write_number("chlorine_setpoint", 2)
+            with self.assertRaises(api.InvalidDevice):
+                await self.client.async_shock_toggle()
+        self.assertEqual(self.writes(), [])
+
+    async def test_write_guard_uses_current_firmware(self):
+        self.assertEqual((await self.snapshot()).software, "V:2.06")
+        self.text(10, "V:1.99", 10)
+        with self.assertRaises(api.InvalidDevice):
+            await self.client.async_shock_toggle()
+        with self.assertRaises(api.InvalidDevice):
+            await self.client.async_write_number("chlorine_setpoint", 2)
+        self.assertEqual(self.writes(), [])
+        self.text(10, "V:2.00", 10)
+        self.assertTrue(await self.client.async_write_number("chlorine_setpoint", 2))
+        self.client._last_write = -math.inf
+        await self.client.async_shock_toggle()
+        self.assertEqual([frame[0] for frame in self.writes()], [16, 6])
+
     async def test_writes_require_valid_identity(self):
         self.text(10, "invalid", 10)
         with self.assertRaises(api.InvalidDevice):

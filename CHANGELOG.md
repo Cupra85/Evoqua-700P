@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.7
+
+- Bei Firmware 1.31 bis 1.99 bleiben nur Lesefunktionen verfügbar. Zahlenfelder und Stoßchlorung setzen Firmware 2.00 oder neuer voraus. Der Client prüft die Version vor jedem Schreibbefehl.
+
 ## 0.1.6
 
 - Alle elf Hysteresewerte bleiben lesbar. Ihre Schreibfelder entfallen, bis die Skalierung über die Messbereiche belegt ist. 34 Zahlenfelder und der Start/Stopp-Button für Stoßchlorung bleiben verfügbar.

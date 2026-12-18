@@ -31,7 +31,15 @@ Alternativ das Release-ZIP entpacken und `custom_components/evoqua_700p` nach
 `/config/custom_components/evoqua_700p` kopieren. Home Assistant neu starten.
 Home Assistant ab 2025.12; eingebautes Logo ab 2026.3. Zielanlage: Firmware V2.06.
 
-## Lesen und Schreiben ab 0.1.6
+## Firmware und Schreibzugriff
+
+Ab Integration v0.1.7 ist für alle 34 Zahlenfelder und die Stoßchlorungstaste
+**Firmware 2.00 oder neuer** erforderlich. Bei Firmware 1.31 bis 1.99
+sind diese Bedienelemente nicht verfügbar. Die Sensoren können weiter ausgelesen werden.
+Vor jedem Schreibbefehl prüft die Integration die Firmware direkt am angeschlossenen Gerät.
+Bei fehlender oder ungültiger Versionsangabe wird der Befehl abgebrochen.
+
+## Lesen und Schreiben ab 0.1.7
 
 Die Integration deckt alle funktional bezeichneten R- und RW-Datenpunkte der
 Evoqua-Anleitung ab Version 2.00, Ausgabe 11-0620, Abschnitt 4.6 ab.
